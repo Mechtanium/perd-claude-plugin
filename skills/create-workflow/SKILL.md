@@ -10,7 +10,8 @@ Take one public repository the user names, rework it into a PERD workflow, and p
 Read these before the matching step:
 
 - `references/trust.md` before running anything from the repository
-- `references/rework-rules.md` before writing the rework
+- `references/checks.md` before setting up the environment and testing
+- `references/rework-rules.md` and `references/templates.md` before writing the rework
 - `references/evidence.md` before calling the rework ready
 - `references/github-connector.md` before forking and pushing
 - `references/writing-style.md` for the README, the page and docstrings
@@ -43,15 +44,15 @@ Read the code, the README, the notebooks and the data files before running any o
 
 ## 4. Reproduce a result
 
-Set up an environment with `scripts/setup_env.sh work/venv`, install the original's requirements, and reproduce one number the original publishes, under its own procedure. Follow `references/evidence.md`. Keep every run below ten minutes: use fewer epochs or a data sample, and record that.
+Set up the environment in `work/venv` as `references/checks.md` describes, install the original's requirements, and reproduce one number the original publishes, under its own procedure. Follow `references/evidence.md`. Keep every run below ten minutes: use fewer epochs or a data sample, and record that.
 
 ## 5. Write the rework
 
-Follow `references/rework-rules.md`: `workflow.py`, a module with the method, `page.py`, `perd.toml` (start from `assets/perd.toml`), pinned `requirements.txt`, `README.md`, `CHANGELOG.md`, and `tests/` (copy `assets/tests/` unchanged, then add tests of the method and the operations). Keep the original's licence file and copyright line. Copy the original README to `docs/UPSTREAM_README.md` before writing the new one.
+Follow `references/rework-rules.md`: `workflow.py`, a module with the method, `page.py`, `perd.toml` (start from the template), pinned `requirements.txt`, `README.md`, `CHANGELOG.md`, and `tests/` (write the two template tests unchanged, then add tests of the method and the operations). The templates are in `references/templates.md`. Keep the original's licence file and copyright line. Copy the original README to `docs/UPSTREAM_README.md` before writing the new one.
 
 ## 6. Test it as PERD builds it
 
-Run `scripts/check_rework.sh work/repo work/venv`. It installs the requirements and `perd-worker[page]`, dry-renders the page and runs the tests. If Docker is available, also run `scripts/test_in_container.sh work/repo`, which repeats this in PERD's `python:3.12-slim` image. Look at the results of the operations, not only at the exit code.
+Follow `references/checks.md`. Install the requirements and then PERD's worker SDK, and run the tests, which also render the page without a browser. If Docker is available, repeat this in PERD's `python:3.12-slim` image. Look at the results of the operations, not only at the exit code.
 
 Collect the evidence in `references/evidence.md`: the reproduced number, the held-out number, the benchmark and the seed range. A model that loses to its benchmark can still be published, as long as the README and the page say so. If the original does not run, cannot be reproduced, or its licence or data terms forbid the use, stop here and give the user an honest refusal. Nothing is forked in that case.
 

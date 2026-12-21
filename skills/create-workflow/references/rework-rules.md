@@ -7,12 +7,12 @@ Put these files at the root of the repository. Keep the files of the original in
 | `workflow.py` | The operations, on the registry `from perd_worker import workflow` |
 | a module with a fitting name | The method itself, importable without PERD |
 | `page.py` | The page, written with perdlit |
-| `perd.toml` | The compute class and the Store listing, from `assets/perd.toml` |
+| `perd.toml` | The compute class and the Store listing, from the template in `references/templates.md` |
 | `requirements.txt` | The dependencies, pinned, without `perd-worker` |
 | `setup.sh` | System packages through apt, only if a dependency needs them |
 | `README.md` | The description of the workflow, shown in the Store |
 | `CHANGELOG.md` | One entry for version 0.1.0 |
-| `tests/` | `assets/tests/` unchanged, plus tests of the method and the operations |
+| `tests/` | The two template tests unchanged, plus tests of the method and the operations |
 
 Copy the original's README to `docs/UPSTREAM_README.md` and its `requirements.txt`, if any, to `docs/UPSTREAM_requirements.txt`, then write the new ones in their place. Leave `.github/` alone. Add no symbolic links and no submodules.
 
@@ -42,7 +42,7 @@ Put the inputs in `pl.sidebar` and the results beside them. `pl.button(label, ca
 | `large` | 8 vCPU, 32 GiB | Measured need only |
 | `gpu_t4` | 4 vCPU, 16 GiB, NVIDIA T4 | Training that is impractical on a CPU |
 
-Measure the run time and the peak memory of the main operation, and write both in a comment in `perd.toml`. Use CPU-only torch wheels on the CPU classes, with the two lines `--extra-index-url https://download.pytorch.org/whl/cpu` and `torch==2.10.0` in `requirements.txt`.
+Measure the run time and the peak memory of the main operation, and write both in a comment in `perd.toml`. Use CPU-only torch wheels on the CPU classes, with the CPU index line that the guide's page `workflows/build` shows and `torch==2.10.0` in `requirements.txt`.
 
 ## Files the GitHub connector can push
 

@@ -24,12 +24,12 @@ For a failure the table does not cover, `search_docs` with words from the error,
 | Sign in the log | Cause | Fix |
 | --- | --- | --- |
 | `ResolutionImpossible`, `conflicting dependencies` | A pin in `requirements.txt` clashes with `perd-worker`'s protobuf or grpcio pins | Loosen or remove that pin, test again |
-| `No matching distribution found for torch==...+cpu` | The CPU index line is missing | Add `--extra-index-url https://download.pytorch.org/whl/cpu` above `torch==2.10.0` |
+| `No matching distribution found for torch==...+cpu` | The CPU index line is missing | Add the CPU index line from the guide's page `workflows/build` above `torch==2.10.0` |
 | `ModuleNotFoundError` in the describe step | A dependency is missing, or `workflow.py` imports a heavy package at the top | Add it to `requirements.txt`, or move the import inside the function |
 | Describe step times out or runs out of memory | Importing `workflow.py` trains, downloads or reads data | Move that work into the operations |
-| `check_page` or `page` errors | The page fails its dry render | Run `scripts/check_rework.sh` from create-workflow and fix the page |
+| `check_page` or `page` errors | The page fails its dry render | Repeat the tests in create-workflow's `references/checks.md` and fix the page |
 | `E: Unable to locate package` | `setup.sh` names a wrong apt package | Fix the package name for Debian bookworm |
-| `perd.toml` errors | A key outside the schema, or a summary over 500 characters | Compare with `assets/perd.toml` in create-workflow |
+| `perd.toml` errors | A key outside the schema, or a summary over 500 characters | Compare with the template in create-workflow's `references/templates.md` |
 | `clone` fails | The fork is private, or the ref does not exist | Check the fork is public and publish with the pushed commit SHA |
 | `ALREADY_EXISTS` | The version is already published | Publish with the next version, such as `0.1.1` |
 | `PERMISSION_DENIED` on the workflow id | Another account owns that id | Choose another name, or pass a distinct `workflow_id` |

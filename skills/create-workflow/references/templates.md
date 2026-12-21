@@ -1,4 +1,45 @@
-"""PERD's pre-publish checks, run locally. Copy this file unchanged."""
+# File templates
+
+Write these three files into the rework with your own file tools. The block under a heading is the whole content of that file.
+
+## `perd.toml`
+
+Replace the example values. The comment on the compute class states the measured run time and peak memory.
+
+```toml
+# PERD's build and Store settings for this workflow.
+# Guide: https://perd.app/docs/workflows/publishing/#compute-class-perdtoml
+
+[compute]
+# State the measured run time and peak memory behind the choice of class.
+class = "small"
+
+[workflow]
+summary = "One sentence with the task, the method and the data."
+tags = ["oil-and-gas"]
+category = "Reservoir"
+license = "MIT"
+homepage = "https://github.com/LOGIN/REPO"
+```
+
+## `tests/conftest.py`
+
+Write it unchanged.
+
+```python
+import sys
+from pathlib import Path
+
+# The workflow and the page import as top-level modules, as on PERD.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+```
+
+## `tests/test_perd_checks.py`
+
+Write it unchanged. It repeats the checks that PERD's build makes before a publish, the page's dry render included.
+
+```python
+"""PERD's pre-publish checks, run locally. Keep this file unchanged."""
 
 import tomllib
 from pathlib import Path
@@ -47,3 +88,4 @@ def test_the_page_renders_and_runs_an_operation():
 
     summary = check_page("page", "workflow")
     assert summary["buttons"]
+```
