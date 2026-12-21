@@ -1,7 +1,7 @@
 {
   "name": "perd",
   "displayName": "PERD",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Work with PERD, the cloud platform for oil and gas workflows, from Claude. Answers questions from PERD's own documentation, sees your workflows, and turns a public GitHub repository into a private PERD workflow. You sign in to PERD (and to GitHub when a skill needs it) through connectors, so there are no API keys to paste or store. More PERD functions arrive as the PERD MCP server grows.",
   "author": {
     "name": "PERD",
@@ -9,6 +9,9 @@
   },
   "homepage": "https://perd.app",
   "documentationUrl": "https://perd.app/docs/",
+  "supportUrl": "https://github.com/Mechtanium/perd-claude-plugin/issues",
+  "privacyPolicyUrl": "https://perd.app/privacy",
+  "termsOfServiceUrl": "https://perd.app/terms",
   "repository": "https://github.com/Mechtanium/perd-claude-plugin",
   "license": "MIT",
   "icon": "./icon.png",

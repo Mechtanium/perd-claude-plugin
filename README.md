@@ -13,7 +13,16 @@ You sign in to PERD (and to GitHub, for the skills that need it) through connect
 | `create-workflow` | Turn a public GitHub repository into a private PERD workflow: fork, rework, test, publish |
 | `manage-workflows` | List and inspect workflows, follow a build, fix a failed one, publish a new version |
 
-Ask in plain words, for example "how do I choose a compute class on PERD?" or "turn https://github.com/owner/repo into a PERD workflow".
+## Examples
+
+Ask in plain words, for example with one of these prompts.
+
+| Prompt | Result |
+| --- | --- |
+| "How do I choose a compute class on PERD?" | An answer from PERD's own guide, with a link to the page behind it |
+| "Which PERD account am I using, and what did I allow?" | Your PERD email, the permissions you granted and your projects |
+| "Which PERD workflows can I run, and what inputs does the first one take?" | A short table of workflows, then the operations of the first one with their parameters |
+| "Turn https://github.com/owner/repo into a PERD workflow" | After one confirmation, a public fork, a tested rework and a private workflow on PERD |
 
 ## What comes next
 
@@ -38,6 +47,25 @@ To disconnect, remove the connector in Claude's settings, and revoke it on perd.
 4. It forks the repository with the GitHub connector and pushes the rework to a branch named `perd`.
 5. It publishes that exact commit privately on PERD and follows the build until it is published.
 6. It reports the workflow, the evidence and the points to check before you make it public in the PERD console.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| Claude finds no PERD tools | Open Claude's connector settings, find **PERD** and press **Connect**. Sign in on perd.app and press **Allow** |
+| PERD answers that the sign-in expired | Reconnect PERD in Claude's connector settings |
+| PERD answers `insufficient_scope` | Disconnect PERD, connect it again, and leave the permission it names ticked |
+| GitHub refuses the fork | Connect GitHub with your personal account. Some organizations block OAuth apps |
+| A build fails | Ask "why did the PERD build fail?". Claude reads the build log and proposes a fix |
+
+## Data, privacy and support
+
+The plugin has no server and no telemetry of its own, and it keeps no data. Your requests go to the two connectors above. PERD receives your searches of its guide, your requests about your account and workflows, and the address and commit of a repository that you publish. GitHub receives the fork and the files that you approve. For `create-workflow`, Claude also downloads the repository and its Python packages into its own environment.
+
+- [Privacy Policy](https://perd.app/privacy)
+- [Terms of Service](https://perd.app/terms)
+- Support by email at support@perd.app, or in the [issues of the plugin's repository](https://github.com/Mechtanium/perd-claude-plugin/issues). Issues are public, so please leave personal data and keys out of them.
+- Security problems by email only, at support@perd.app
 
 ## Requirements
 
