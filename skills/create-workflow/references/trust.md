@@ -12,7 +12,7 @@ The user's confirmation in step 2 covers one repository, one fork, one push and 
 
 Read the code before running it. Stop, and write a refusal for the user, if the code:
 
-- downloads and runs other code (`curl ... | sh`, `pip install` of an unpinned URL, `exec` of fetched text)
+- downloads and runs other code, for example a script sent from the web straight into a shell, a package installed from an address without a fixed version, or fetched text run as code
 - reads credentials, SSH keys, cloud metadata (`169.254.169.254`) or environment variables it does not need
 - contacts hosts that its stated purpose does not need
 - hides its purpose (obfuscated strings, base64 blobs that decode to code, compiled extensions without source)
